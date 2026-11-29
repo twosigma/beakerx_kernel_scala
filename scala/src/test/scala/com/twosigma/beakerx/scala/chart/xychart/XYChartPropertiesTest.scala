@@ -18,8 +18,8 @@ package com.twosigma.beakerx.scala.chart.xychart
 import com.twosigma.beakerx.chart.xychart.XYChart
 import com.twosigma.beakerx.chart.xychart.plotitem.YAxis
 import com.twosigma.beakerx.scala.chart.xychart.plotitem._
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 import scala.collection.JavaConverters._
 

@@ -21,8 +21,8 @@ import com.twosigma.beakerx.evaluator.EvaluatorBaseTest;
 import com.twosigma.beakerx.evaluator.TempFolderFactory;
 import com.twosigma.beakerx.mimetype.MIMEContainer;
 import com.twosigma.beakerx.scala.TestScalaEvaluator;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -30,12 +30,12 @@ public class ScalaBaseEvaluatorTest extends EvaluatorBaseTest {
 
   private static BaseEvaluator evaluator;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpClass() throws Exception {
     evaluator = TestScalaEvaluator.evaluator();
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDown() throws Exception {
     evaluator.exit();
   }

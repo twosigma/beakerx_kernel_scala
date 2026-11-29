@@ -15,36 +15,16 @@
  */
 package com.twosigma.beakerx.scala.magic.command;
 
-import com.twosigma.beakerx.evaluator.SimpleEvaluationObjectFactory;
 import com.twosigma.beakerx.kernel.KernelFunctionality;
-import com.twosigma.beakerx.kernel.magic.command.CodeFactory;
-import com.twosigma.beakerx.kernel.magic.command.MagicCommandFunctionality;
-import com.twosigma.beakerx.kernel.magic.command.functionality.ClasspathAddJarMagicCommand;
-import com.twosigma.beakerx.kernel.magic.command.functionality.ClasspathAddJarMagicCommandInfo;
 import com.twosigma.beakerx.kernel.magic.command.outcome.MagicCommandOutcomeItem;
+import com.twosigma.beakerx.kernel.magic.command.outcome.MagicCommandOutput;
 import com.twosigma.beakerx.kernel.msg.MessageCreator;
-
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.Optional;
 
 public class SparkexJarServiceImpl implements SparkexJarService {
 
   @Override
   public MagicCommandOutcomeItem addSparkexJar(KernelFunctionality kernel) {
-    CodeFactory codeFactory = new CodeFactory(MessageCreator.get(), new SimpleEvaluationObjectFactory());
-    Optional<MagicCommandFunctionality> magic = codeFactory.findMagicCommandFunctionality(kernel.getMagicCommandTypes(), ClasspathAddJarMagicCommandInfo.CLASSPATH_ADD_JAR);
-    String sparkexJar = getSparkexJar();
-    MagicCommandOutcomeItem magicCommandOutcomeItem = ((ClasspathAddJarMagicCommand) magic.get()).addJar(sparkexJar);
-    return magicCommandOutcomeItem;
-  }
-
-  private String getSparkexJar() {
-    try {
-      Path path = Paths.get(EnableSparkSupportMagicCommand.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-      return path.getParent().getParent().getParent().resolve("kernel").resolve("ext").resolve("sparkex.jar").toString();
-    } catch (Exception e) {
-      throw new RuntimeException(e);
-    }
+    // Spark 4.2.1 and sparkex are bundled in the kernelspec classpath.
+    return new MagicCommandOutput(MagicCommandOutput.Status.OK, MessageCreator.get());
   }
 }

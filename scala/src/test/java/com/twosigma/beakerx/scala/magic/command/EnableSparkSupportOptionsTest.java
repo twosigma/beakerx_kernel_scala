@@ -19,8 +19,8 @@ import com.twosigma.beakerx.kernel.magic.command.outcome.MagicCommandOutcomeItem
 import com.twosigma.beakerx.kernel.magic.command.outcome.MagicCommandOutput;
 import com.twosigma.beakerx.kernel.msg.MessageCreator;
 import com.twosigma.beakerx.message.Message;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static com.twosigma.beakerx.kernel.magic.command.outcome.MagicCommandOutcomeItem.Status.OK;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -29,7 +29,7 @@ public class EnableSparkSupportOptionsTest {
   private EnableSparkSupportOptions sut;
   private EnableSparkSupportActionMock actions;
 
-  @Before
+  @BeforeEach
   public void setUp() {
     actions = new EnableSparkSupportActionMock();
     sut = new EnableSparkSupportOptions(actions);

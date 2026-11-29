@@ -18,7 +18,11 @@ package com.twosigma.beakerx.scala.magic.command;
 import com.twosigma.beakerx.kernel.KernelFunctionality;
 import com.twosigma.beakerx.kernel.magic.command.MagicCommandExecutionParam;
 import com.twosigma.beakerx.kernel.magic.command.MagicCommandFunctionality;
+import com.twosigma.beakerx.kernel.magic.command.MagicCommandType;
 import com.twosigma.beakerx.kernel.magic.command.outcome.MagicCommandOutcomeItem;
+import com.twosigma.beakerx.kernel.magic.command.outcome.MagicCommandOutput;
+import com.twosigma.beakerx.kernel.msg.MessageCreator;
+
 
 public class EnableSparkSupportMagicCommand implements MagicCommandFunctionality {
 
@@ -49,7 +53,17 @@ public class EnableSparkSupportMagicCommand implements MagicCommandFunctionality
     MagicCommandOutcomeItem init = command.run(param);
     if (init.getStatus().equals(MagicCommandOutcomeItem.Status.OK)) {
       this.command = new EnableSparkSupportMagicSparkConfiguration(this.kernel);
-      return this.command.run(param);
+      try {
+        MagicCommandFunctionality sparkRunner = (MagicCommandFunctionality) kernel
+                .loadClass("com.twosigma.beakerx.scala.magic.command.SparkMagicCommand")
+                .getConstructor(KernelFunctionality.class)
+                .newInstance(kernel);
+        kernel.registerMagicCommandType(new MagicCommandType("%%sparkRunner", "<>", sparkRunner));
+        return sparkRunner.execute(param);
+      } catch (Exception e) {
+        return new MagicCommandOutput(MagicCommandOutput.Status.ERROR,
+                "Unable to initialize bundled Spark support: " + e.getMessage(), MessageCreator.get());
+      }
     } else {
       return init;
     }

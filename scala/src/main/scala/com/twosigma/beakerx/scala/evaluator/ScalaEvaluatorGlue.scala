@@ -25,11 +25,8 @@ import com.twosigma.beakerx.mimetype.MIMEContainer
 import com.twosigma.beakerx.scala.Comments
 import com.twosigma.beakerx.scala.evaluator.ScalaEvaluatorGlue.INPUT_IS_INCOMPLETE
 
-import scala.tools.jline_embedded.console.completer.Completer
 import scala.tools.nsc.Settings
-import scala.tools.nsc.interpreter.Completion.Candidates
 import scala.tools.nsc.interpreter.Results.{Error, Incomplete, Success}
-import scala.tools.nsc.interpreter.{Completion, JList, PresentationCompilerCompleter}
 
 case class ResetState(val state: String);
 
@@ -38,7 +35,6 @@ class ScalaEvaluatorGlue(val cl: ClassLoader, var cp: String, val replClassdir: 
   val settings = {
     val s = new Settings()
     s.processArguments(List("-Yrepl-class-based", "-Yrepl-outdir", replClassdir), true)
-    s.bootclasspath.value = cp
     s.classpath.value = cp
     s.usejavacp.value = true
     s.termConflict.value = "package"
@@ -52,32 +48,26 @@ class ScalaEvaluatorGlue(val cl: ClassLoader, var cp: String, val replClassdir: 
 
   private val baos = new java.io.ByteArrayOutputStream()
 
-  private def scalaToJline(completion: Completion): Completer = new Completer {
-    override def complete(_buf: String, cursor: Int, candidates: JList[CharSequence]): Int = {
-      val buf = if (_buf == null) "" else _buf
-      val Candidates(newCursor, newCandidates) = completion.complete(buf, cursor)
-      newCandidates foreach (candidates add _)
-      newCursor
-    }
-  }
-
   var interpreter = {
     var i = new ScalaInterpreter(settings, new java.io.PrintWriter(baos))
     i
   }
 
-  val completer = scalaToJline(new PresentationCompilerCompleter(interpreter))
-
   private def getOut: Any = {
     try {
       interpreter.lastRequest.lineRep.call("$result")
     } catch {
+      case _: NoSuchElementException => baos.toString()
       case e: Exception =>
-        val lvo = interpreter.valueOfTerm(interpreter.mostRecentVar)
-        lvo match {
-          case None => baos.toString()
-          case Some(ResetState("reset")) => baos.toString()
-          case Some(value) => value
+        try {
+          val lvo = interpreter.valueOfTerm(interpreter.mostRecentVar)
+          lvo match {
+            case None => baos.toString()
+            case Some(ResetState("reset")) => baos.toString()
+            case Some(value) => value
+          }
+        } catch {
+          case _: Throwable => baos.toString()
         }
     }
   }
@@ -114,6 +104,9 @@ class ScalaEvaluatorGlue(val cl: ClassLoader, var cp: String, val replClassdir: 
   }
 
   def evaluate(out: EvaluationObject, code: String): TryResult = {
+    if (codeContainOnlyComment(code)) {
+      return TryResult.createResult(null)
+    }
     var either: TryResult = null
     baos.reset()
     out.started()
@@ -160,11 +153,19 @@ class ScalaEvaluatorGlue(val cl: ClassLoader, var cp: String, val replClassdir: 
   }
 
   def autocomplete(buf: String, len: Integer): AutocompleteResult = {
-    val maybes = new java.util.ArrayList[CharSequence]
-    val offset = completer.complete(buf, len, maybes)
-    // There must be a better way to do this
-    import scala.collection.JavaConverters._
-    new AutocompleteResult(maybes.asScala.map(_.toString).asJava, offset)
+    import scala.jdk.CollectionConverters._
+    val text = if (buf == null) "" else buf.substring(0, math.min(len, buf.length))
+    val start = text.lastIndexWhere(ch => !Character.isJavaIdentifierPart(ch)) + 1
+    val prefix = text.substring(start)
+    val standardNames = List("List", "ListBuffer", "LazyList", "Map", "Option", "Seq", "Set", "String")
+    val declaredNames = "(?m)\\b(?:val|var|def)\\s+([A-Za-z_][A-Za-z0-9_]*)".r
+      .findAllMatchIn(text)
+      .map(_.group(1))
+      .toList
+    val names = (interpreter.unqualifiedIds ++ standardNames ++ declaredNames)
+      .distinct
+      .filter(_.startsWith(prefix))
+    new AutocompleteResult(names.asJava, start)
   }
 }
 

@@ -17,8 +17,8 @@ package com.twosigma.beakerx.scala.util
 
 import com.twosigma.beakerx.scala.chart.xychart.plotitem.Points
 import com.twosigma.beakerx.util.SerializerUtil
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class SerializerUtilTest {
   @Test

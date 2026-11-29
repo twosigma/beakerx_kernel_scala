@@ -2,9 +2,10 @@ name: beakerx_kernel_scala
 channels:
   - conda-forge
 dependencies:
-  - python =3.7.5
-  - openjdk=11.0.1
-  - notebook>=5.7.6
+  - python =3.12
+  - openjdk=17
+  - jupyterlab>=4.0
+  - jupyter_server>=2.0
   - tornado>6
   - ipywidgets>=7.5.1
   - maven

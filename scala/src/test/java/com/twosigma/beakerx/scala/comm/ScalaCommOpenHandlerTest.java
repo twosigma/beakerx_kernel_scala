@@ -22,8 +22,8 @@ import com.twosigma.beakerx.kernel.comm.TargetNamesEnum;
 import com.twosigma.beakerx.message.Message;
 import com.twosigma.beakerx.scala.kernel.ScalaKernelMock;
 import org.assertj.core.api.Assertions;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class ScalaCommOpenHandlerTest {
 
@@ -31,7 +31,7 @@ public class ScalaCommOpenHandlerTest {
   private ScalaCommOpenHandler commOpenHandler;
   private String targetName = TargetNamesEnum.KERNEL_CONTROL_CHANNEL.getTargetName();
 
-  @Before
+  @BeforeEach
   public void setUp() {
     kernel = new ScalaKernelMock();
     commOpenHandler = new ScalaCommOpenHandler(kernel);

@@ -47,7 +47,7 @@ public class ScalaListOfPrimitiveTypeMapsSerializer implements ObjectSerializer 
     if (!(obj instanceof scala.collection.immutable.Seq<?>))
       return false;
 
-    Collection<?> col = scala.collection.JavaConversions.asJavaCollection((Iterable<?>) obj);
+    Collection<?> col = scala.jdk.javaapi.CollectionConverters.asJavaCollection((Iterable<?>) obj);
     if (col.isEmpty())
       return false;
 
@@ -55,7 +55,7 @@ public class ScalaListOfPrimitiveTypeMapsSerializer implements ObjectSerializer 
       if (!(o instanceof scala.collection.Map<?, ?>))
         return false;
 
-      Map<?, ?> m = scala.collection.JavaConversions.mapAsJavaMap((scala.collection.Map<?, ?>) o);
+      Map<?, ?> m = scala.jdk.javaapi.CollectionConverters.asJava((scala.collection.Map<?, ?>) o);
       Set<?> keys = m.keySet();
       for (Object key : keys) {
         if (key != null && !parent.isPrimitiveType(key.getClass().getName()))
@@ -72,10 +72,10 @@ public class ScalaListOfPrimitiveTypeMapsSerializer implements ObjectSerializer 
   public boolean writeObject(Object obj, JsonGenerator jgen, boolean expand) throws JsonProcessingException, IOException {
     logger.debug("list of maps");
     // convert this 'on the fly' to a datatable
-    Collection<?> col = scala.collection.JavaConversions.asJavaCollection((Iterable<?>) obj);
+    Collection<?> col = scala.jdk.javaapi.CollectionConverters.asJavaCollection((Iterable<?>) obj);
     List<Map<String, Object>> tab = new ArrayList<Map<String, Object>>();
     for (Object o : col) {
-      Map<String, Object> row = scala.collection.JavaConversions.mapAsJavaMap((scala.collection.Map<String, Object>) o);
+      Map<String, Object> row = scala.jdk.javaapi.CollectionConverters.asJava((scala.collection.Map<String, Object>) o);
       tab.add(row);
     }
     TableDisplay t = new TableDisplay(tab, parent);

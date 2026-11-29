@@ -67,7 +67,7 @@ public class KernelFactoryFixtureSetup {
     //when
     kernelSocketsService.handleMsg(messageWithCode);
     Optional<Message> idleMessage = EvaluatorResultTestWatcher.waitForIdleMessage(kernelSocketsService.getKernelSockets());
-    assertThat(idleMessage).isPresent();
+    assertThat(idleMessage).withFailMessage("Spark support did not become idle; messages: %s", kernelSocketsService.getPublishedMessages()).isPresent();
     kernelSocketsService.getKernelSockets().clear();
   }
 
@@ -76,9 +76,10 @@ public class KernelFactoryFixtureSetup {
     Message messageWithCode = MessageFactoryTest.getExecuteRequestMessage(code);
     kernelSocketsService.handleMsg(messageWithCode);
     Optional<Message> idleMessage = EvaluatorResultTestWatcher.waitForIdleMessage(kernelSocketsService.getKernelSockets());
-    assertThat(idleMessage).isPresent();
+    assertThat(idleMessage).withFailMessage("Spark support did not become idle; messages: %s", kernelSocketsService.getPublishedMessages()).isPresent();
     kernelSocketsService.getKernelSockets().clear();
   }
+
 
   public static Kernel createKernel(String sessionId, KernelSocketsFactory kernelSocketsFactory, CloseKernelAction closeKernelAction) {
     MagicCommandConfigurationMock magicCommandConfiguration = new MagicCommandConfigurationMock();
@@ -104,26 +105,6 @@ public class KernelFactoryFixtureSetup {
                     magicCommandConfiguration,
                     new BeakerXJsonConfig(getPathToBeakerXJson()),
                     new RuntimetoolsMock()));
-  }
-
-  public static void runSparkDataset(KernelSocketsServiceTest kernelSocketsService) throws InterruptedException {
-    kernelSocketsService.getKernelSockets().clear();
-    //given
-    String peoplePath = SparkPreviewTest.class.getClassLoader().getResource("people.json").getPath();
-    String code =
-            "val spark = SparkSession\n" +
-                    "    .builder\n" +
-                    "    .appName(\"jupyter\")\n" +
-                    "    .master(\"local[*]\")\n" +
-                    "    .getOrCreate()\n" +
-                    "val ds = spark.read.json(\"file://" + peoplePath + "\")\n";
-
-    Message messageWithCode = MessageFactoryTest.getExecuteRequestMessage(code);
-    //when
-    kernelSocketsService.handleMsg(messageWithCode);
-    Optional<Message> idleMessage = EvaluatorResultTestWatcher.waitForIdleMessage(kernelSocketsService.getKernelSockets());
-    assertThat(idleMessage).isPresent();
-    kernelSocketsService.getKernelSockets().clear();
   }
 
   private static Path getPathToBeakerXJson() {

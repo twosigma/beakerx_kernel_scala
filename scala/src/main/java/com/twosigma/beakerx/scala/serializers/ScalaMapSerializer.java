@@ -44,7 +44,7 @@ public class ScalaMapSerializer implements ObjectSerializer {
   public boolean writeObject(Object obj, JsonGenerator jgen, boolean expand) throws JsonProcessingException, IOException {
     logger.debug("generic map");
     // convert this 'on the fly' to a map of objects
-    Map<?, ?> m = scala.collection.JavaConversions.mapAsJavaMap((scala.collection.Map<?, ?>) obj);
+    Map<?, ?> m = scala.jdk.javaapi.CollectionConverters.asJava((scala.collection.Map<?, ?>) obj);
 
 
     Set<?> keys = m.keySet();

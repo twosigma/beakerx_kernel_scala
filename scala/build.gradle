@@ -16,7 +16,9 @@
 apply plugin: 'application'
 apply plugin: 'scala'
 
-mainClassName = 'com.twosigma.beakerx.scala.kernel.Scala'
+application {
+    mainClass = 'com.twosigma.beakerx.scala.kernel.Scala'
+}
 
 configurations {
     runtimetools
@@ -39,25 +41,47 @@ repositories {
 }
 
 dependencies {
-    compile group: "com.twosigma", name: "beakerx-kernel-base", version: "$beakerxVersion"
-    compile group: 'org.scala-lang', name: 'scala-compiler', version: '2.12.8'
-    compile group: 'org.scala-lang', name: 'scala-library', version: '2.12.8'
-    compile group: 'jline', name: 'jline', version: '2.12'
+    implementation "com.twosigma:beakerx-kernel-base:$beakerxVersion"
+    implementation 'org.scala-lang:scala-compiler:2.13.18'
+    implementation 'org.scala-lang:scala-library:2.13.18'
+    implementation 'jline:jline:2.14.6'
+    implementation 'commons-cli:commons-cli:1.11.0'
 
-    runtimetools group: "com.twosigma", name: "beakerx-runtimetools", version: "$beakerxVersion"
+    runtimetools "com.twosigma:beakerx-runtimetools:$beakerxVersion"
 
-    testCompile group: 'org.scalatest', name: 'scalatest_2.12', version: '3.0.4'
-    testCompile group: "com.twosigma", name: "beakerx-kernel-base-test", version: "$beakerxVersion"
+    testImplementation 'org.scalatest:scalatest_2.13:3.2.20'
+    testImplementation "com.twosigma:beakerx-kernel-base-test:$beakerxVersion"
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'junit:junit:4.13.2'
+    testRuntimeOnly 'org.junit.vintage:junit-vintage-engine'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'net.serenity-bdd:serenity-junit5:5.4.2'
+    testImplementation 'org.seleniumhq.selenium:selenium-chrome-driver:4.54.0'
 }
 
 jar {
     manifest {
-        attributes "Main-Class": "$mainClassName"
+        attributes "Main-Class": "com.twosigma.beakerx.scala.kernel.Scala"
     }
 }
 
 test {
     maxHeapSize = '1800m'
+    useJUnitPlatform {
+        excludeTags 'e2e'
+    }
+}
+
+tasks.register('serenityTest', Test) {
+    description = 'Runs the Jupyter/Scala browser acceptance tests.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'e2e'
+    }
+    shouldRunAfter test
 }
 
 task realclean
@@ -66,9 +90,9 @@ realclean.dependsOn(clean)
 publishing {
     publications {
         maven(MavenPublication) {
-            groupId 'com.twosigma'
-            artifactId 'beakerx-kernel-scala'
-            version "$beakerxVersion"
+            groupId = 'com.twosigma'
+            artifactId = 'beakerx-kernel-scala'
+            version = "$beakerxVersion"
             from components.java
         }
     }
@@ -77,8 +101,23 @@ publishing {
 distZip.dependsOn installDist
 
 task copyDependencies(type: Copy) {
-    from configurations.runtime
+    doFirst {
+        delete fileTree(new File('../scala-dist/beakerx_scala/kernel/', 'lib')) {
+            include 'jackson-annotations-2.20*.jar'
+            include 'jackson-core-2.20*.jar'
+            include 'jackson-databind-2.20*.jar'
+            include 'scala-compiler-2.12*.jar'
+            include 'scala-library-2.12*.jar'
+            include 'scala-reflect-2.12*.jar'
+            include 'scala-xml_2.12*.jar'
+        }
+    }
+    from configurations.runtimeClasspath
     from jar
+    exclude '**/scala-compiler-2.12*.jar'
+    exclude '**/scala-library-2.12*.jar'
+    exclude '**/scala-reflect-2.12*.jar'
+    exclude '**/scala-xml_2.12*.jar'
     into new File('../scala-dist/beakerx_scala/kernel/', 'lib')
 }
 task copyStaticContent(type: Copy) {

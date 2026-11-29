@@ -17,7 +17,6 @@ package com.twosigma.beakerx.scala.fileloader
 
 import java.util
 
-import scala.collection.JavaConversions.mapAsScalaMap
 import scala.collection.JavaConverters._
 import scala.collection.immutable.ListMap
 

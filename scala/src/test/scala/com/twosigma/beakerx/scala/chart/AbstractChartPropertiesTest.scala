@@ -18,8 +18,8 @@ package com.twosigma.beakerx.scala.chart
 import com.twosigma.beakerx.chart.AbstractChart
 import com.twosigma.beakerx.chart.xychart.plotitem.YAxis
 import com.twosigma.beakerx.scala.chart.xychart.plotitem.Crosshair
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class AbstractChartPropertiesTest {
   @Test

@@ -19,8 +19,8 @@ import com.twosigma.beakerx.KernelTest
 import com.twosigma.beakerx.chart.Color
 import com.twosigma.beakerx.kernel.KernelManager
 import com.twosigma.beakerx.scala.ScalaKernelTestFactory
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class SimpleTimePlotPropertiesTest {
   @Test
@@ -30,7 +30,7 @@ class SimpleTimePlotPropertiesTest {
     val plot = new SimpleTimePlot
 
     plot.colors shouldBe empty
-    plot.colors = Array(Color.RED, Color.GREEN, Color.BLUE)
+    plot.colors = Seq(Color.RED, Color.GREEN, Color.BLUE)
     plot.colors shouldBe Seq(Color.RED, Color.GREEN, Color.BLUE)
 
     plot.columns shouldBe empty

@@ -52,7 +52,7 @@ public class ScalaCollectionDeserializer implements ObjectDeserializer {
       o = null;
     }
     if (o != null)
-      return scala.collection.JavaConversions.asScalaBuffer(o).toList();
+      return scala.jdk.javaapi.CollectionConverters.asScala(o).toList();
     return null;
   }
 }

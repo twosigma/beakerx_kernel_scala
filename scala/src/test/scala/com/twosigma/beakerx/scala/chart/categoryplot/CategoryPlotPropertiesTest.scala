@@ -19,8 +19,8 @@ import com.twosigma.beakerx.chart.categoryplot.plotitem.CategoryBars
 import com.twosigma.beakerx.chart.xychart.plotitem.PlotOrientationType
 import com.twosigma.beakerx.kernel.KernelManager
 import com.twosigma.beakerx.scala.ScalaKernelTestFactory
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class CategoryPlotPropertiesTest {
   @Test

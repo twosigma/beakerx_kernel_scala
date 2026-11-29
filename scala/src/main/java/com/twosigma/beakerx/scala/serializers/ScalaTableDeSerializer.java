@@ -23,7 +23,6 @@ import com.twosigma.beakerx.table.TableDisplay;
 import com.twosigma.beakerx.table.serializer.TableDisplayDeSerializer;
 import scala.Predef;
 import scala.Tuple2;
-import scala.collection.JavaConverters;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,21 +42,21 @@ public  class ScalaTableDeSerializer implements ObjectDeserializer {
     org.apache.commons.lang3.tuple.Pair<String, Object> deserializeObject = TableDisplayDeSerializer.getDeserializeObject(parent, n, mapper);
     String subtype = deserializeObject.getLeft();
     if (subtype != null && subtype.equals(TableDisplay.DICTIONARY_SUBTYPE)) {
-      return JavaConverters.mapAsScalaMapConverter((Map<String, Object>) deserializeObject.getRight()).asScala().toMap(Predef.<Tuple2<String, Object>>conforms());
+      return scala.jdk.javaapi.CollectionConverters.asScala((Map<String, Object>) deserializeObject.getRight()).toMap((scala.$less$colon$less) scala.Predef$.MODULE$.$conforms());
     } else if (subtype != null && subtype.equals(TableDisplay.LIST_OF_MAPS_SUBTYPE)) {
       List<Map<String, Object>> rows = (List<Map<String, Object>>) deserializeObject.getRight();
       List<Object> oo = new ArrayList<Object>();
       for (Map<String, Object> row : rows) {
-        oo.add(JavaConverters.mapAsScalaMapConverter(row).asScala().toMap(Predef.<Tuple2<String, Object>>conforms()));
+        oo.add(scala.jdk.javaapi.CollectionConverters.asScala(row).toMap((scala.$less$colon$less) scala.Predef$.MODULE$.$conforms()));
       }
-      return scala.collection.JavaConversions.collectionAsScalaIterable(oo);
+      return scala.jdk.javaapi.CollectionConverters.asScala(oo);
     } else if (subtype != null && subtype.equals(TableDisplay.MATRIX_SUBTYPE)) {
       List<List<?>> matrix = (List<List<?>>) deserializeObject.getRight();
       ArrayList<Object> ll = new ArrayList<Object>();
       for (List<?> ob : matrix) {
-        ll.add(scala.collection.JavaConversions.asScalaBuffer(ob).toList());
+        ll.add(scala.jdk.javaapi.CollectionConverters.asScala(ob).toList());
       }
-      return scala.collection.JavaConversions.asScalaBuffer(ll).toList();
+      return scala.jdk.javaapi.CollectionConverters.asScala(ll).toList();
     }
 
     return deserializeObject.getRight();
