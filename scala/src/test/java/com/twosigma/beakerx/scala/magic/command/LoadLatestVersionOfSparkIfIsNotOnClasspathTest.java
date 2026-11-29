@@ -21,9 +21,9 @@ import com.twosigma.beakerx.kernel.msg.MessageCreator;
 import com.twosigma.beakerx.message.Header;
 import com.twosigma.beakerx.message.Message;
 import com.twosigma.beakerx.scala.evaluator.MagicCommandConfigurationMock;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -35,12 +35,12 @@ public class LoadLatestVersionOfSparkIfIsNotOnClasspathTest {
   private LoadSparkFrom_SPARK_HOME_CommandTest.BeakerXClasspathMock classpath;
   private EnableSparkSupportOptionsTest.EnableSparkSupportActionMock sparkSupportActionOptions;
 
-  @After
+  @AfterEach
   public void tearDown() {
     kernel.exit();
   }
 
-  @Before
+  @BeforeEach
   public void setUp() {
     this.kernel = new KernelTest(MessageCreator.get(), new MagicCommandConfigurationMock());
     classpath = new LoadSparkFrom_SPARK_HOME_CommandTest.BeakerXClasspathMock();

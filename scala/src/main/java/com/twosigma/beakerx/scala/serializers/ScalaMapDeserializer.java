@@ -15,6 +15,8 @@
  */
 package com.twosigma.beakerx.scala.serializers;
 
+import scala.Predef;
+import scala.Tuple2;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.twosigma.beakerx.jvm.serialization.BeakerObjectConverter;
@@ -23,7 +25,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import scala.Predef;
 import scala.Tuple2;
-import scala.collection.JavaConverters;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -58,7 +59,7 @@ public class ScalaMapDeserializer implements ObjectDeserializer {
       o = null;
     }
     if (o != null)
-      return JavaConverters.mapAsScalaMapConverter(o).asScala().toMap(Predef.<Tuple2<String, Object>>conforms());
+      return scala.jdk.javaapi.CollectionConverters.asScala(o).toMap((scala.$less$colon$less) scala.Predef$.MODULE$.$conforms());
     return null;
   }
 

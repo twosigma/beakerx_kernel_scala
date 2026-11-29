@@ -30,7 +30,7 @@ trait CategoryPlotProperties extends AbstractChartProperties {
   def categoryMargin: Double = getCategoryMargin
   def categoryMargin_=(margin: Double): Unit = setCategoryMargin(margin)
 
-  def categoryNames: Seq[String] = getCategoryNames.asScala
+  def categoryNames: Seq[String] = getCategoryNames.asScala.toSeq
   def categoryNames_=(names: Seq[String]): Unit = setCategoryNames(names.asJava)
 
   def categoryNamesLabelAngle: Double = getCategoryNamesLabelAngle

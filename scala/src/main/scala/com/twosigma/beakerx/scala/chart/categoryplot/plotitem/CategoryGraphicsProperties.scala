@@ -40,7 +40,7 @@ trait CategoryGraphicsProperties extends GraphicsProperties {
 
   // TODO: itemLabel
 
-  def seriesNames: Seq[String] = getSeriesNames.asScala
+  def seriesNames: Seq[String] = getSeriesNames.asScala.toSeq
   def seriesNames_=(names: Seq[String]): Unit = setSeriesNames(names.asJava)
 
   def showItemLabel: Boolean = getShowItemLabel

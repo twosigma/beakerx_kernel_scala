@@ -40,7 +40,7 @@ public class StartStopSparkListenerTest {
     //given
     StartStopSparkListener listener = new StartStopSparkListener();
     //when
-    listener.onApplicationEnd(new SparkListenerApplicationEnd(123));
+    listener.onApplicationEnd(new SparkListenerApplicationEnd(123, scala.Option.empty()));
     //then
     Assertions.assertThat(sparkUIMock.ended).isTrue();
   }

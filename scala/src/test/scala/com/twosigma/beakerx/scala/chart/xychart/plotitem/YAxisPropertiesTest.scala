@@ -15,8 +15,8 @@
  */
 package com.twosigma.beakerx.scala.chart.xychart.plotitem
 
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class YAxisPropertiesTest {
   @Test

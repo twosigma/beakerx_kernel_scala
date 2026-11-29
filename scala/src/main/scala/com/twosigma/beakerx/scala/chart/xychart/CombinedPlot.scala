@@ -33,12 +33,12 @@ trait CombinedPlotProperties extends ChartDetailsProperties {
   def initWidth: Integer = getInitWidth
   def initWidth_=(width: Int): Unit = setInitWidth(width)
 
-  def subplots: Seq[XYChart] = getSubplots.asScala
+  def subplots: Seq[XYChart] = getSubplots.asScala.toSeq
 
   def title: Option[String] = Option(getTitle)
   def title_=(t: String): xychart.CombinedPlot = setTitle(t)
 
-  def weights: Seq[Int] = getWeights.asScala.map(_.toInt)
+  def weights: Seq[Int] = getWeights.asScala.map(_.toInt).toSeq
 
   def xLabel: Option[String] = Option(getXLabel)
   def xLabel_=(label: String): Unit = setXLabel(label)

@@ -36,7 +36,7 @@ import com.twosigma.beakerx.scala.evaluator.EvaluationObjectFactoryMock;
 import com.twosigma.beakerx.scala.evaluator.MagicCommandConfigurationMock;
 import com.twosigma.beakerx.scala.evaluator.NoBeakerxObjectTestFactory;
 import com.twosigma.beakerx.scala.evaluator.ScalaEvaluator;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 import java.util.Optional;

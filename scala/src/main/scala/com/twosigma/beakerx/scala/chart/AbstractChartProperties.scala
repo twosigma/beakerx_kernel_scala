@@ -69,7 +69,7 @@ trait AbstractChartProperties extends ChartProperties {
   def yUpperMargin: Double = getYUpperMargin
   def yUpperMargin_=(margin: Double): Unit = setYUpperMargin(margin)
 
-  def yAxes: Seq[YAxisProperties] = getYAxes.asScala.map(yAxis => new YAxisWrapper(yAxis))
+  def yAxes: Seq[YAxisProperties] = getYAxes.asScala.map(yAxis => new YAxisWrapper(yAxis)).toSeq
 
   def +=(axis: YAxis): Unit = add(axis)
 }

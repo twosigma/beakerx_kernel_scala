@@ -26,11 +26,11 @@ import com.twosigma.beakerx.evaluator.MagicCommandAutocompletePatternsMock;
 import com.twosigma.beakerx.kernel.KernelManager;
 import com.twosigma.beakerx.scala.kernel.ScalaKernelMock;
 import org.assertj.core.api.Assertions;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static com.twosigma.beakerx.evaluator.EvaluatorTest.getTestTempFolderFactory;
 import static com.twosigma.beakerx.evaluator.TestBeakerCellExecutor.cellExecutor;
@@ -39,7 +39,7 @@ public class ScalaAutocompleteTest {
 
   private static ScalaEvaluator scalaEvaluator;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpClass() throws Exception {
     scalaEvaluator = new ScalaEvaluator(
             "id",
@@ -54,18 +54,18 @@ public class ScalaAutocompleteTest {
             new BxInspectMock());
   }
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     ScalaKernelMock kernel = new ScalaKernelMock("id", scalaEvaluator);
     KernelManager.register(kernel);
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     KernelManager.register(null);
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDownClass() throws Exception {
     scalaEvaluator.exit();
   }

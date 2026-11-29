@@ -37,7 +37,7 @@ trait RastersProperties extends XYGraphicsProperties {
   def height: Seq[Number] = getNullableList(()=> getHeight)
   def height_=[T : NumberView](heights: Seq[T]): Unit = setHeight(heights.toNumbers.asJava)
 
-  def opacity: Seq[Number] = getOpacity.asScala
+  def opacity: Seq[Number] = getOpacity.asScala.toSeq
   def opacity_=[T : NumberView](opacities: Seq[T]): Unit = setOpacity(opacities.toNumbers.asJava)
 
   def position: String = getPosition

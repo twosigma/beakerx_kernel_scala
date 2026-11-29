@@ -14,37 +14,44 @@
  *  limitations under the License.
  */
 wrapper {
-    gradleVersion = '6.4.1'
+    gradleVersion = '9.9.3'
 }
 
 allprojects {
-    apply plugin: 'java'
+    apply plugin: 'java-library'
     repositories {
         mavenLocal()
-        jcenter()
+        mavenCentral()
         maven { url 'https://jitpack.io' }
     }
 }
 
 subprojects {
-    apply plugin: 'maven'
     apply plugin: 'maven-publish'
 
     ext {
         beakerxVersion = "2.0-SNAPSHOT"
     }
 
-    compileJava {
-        options.compilerArgs << '-XDenableSunApiLintControl'
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(providers.gradleProperty('javaVersion').map { it.toInteger() }.getOrElse(25))
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
         options.encoding = "UTF-8"
     }
 
-    java {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+    tasks.withType(ScalaCompile).configureEach {
+        scalaCompileOptions.additionalParameters = ['-target:jvm-1.8']
     }
 
-    install {
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+
+    tasks.register('install') {
         dependsOn 'build'
         dependsOn 'publishToMavenLocal'
     }

@@ -32,7 +32,7 @@ public class SparkUiDefaultsImpl implements SparkUiDefaults {
 
   public static final String SPARK_EXECUTOR_CORES_DEFAULT = "10";
   public static final String SPARK_EXECUTOR_MEMORY_DEFAULT = "8g";
-  public static final String SPARK_MASTER_DEFAULT = "local[*]";
+  public static final String SPARK_MASTER_DEFAULT = "local[1]";
 
   public static final String NAME = "name";
   public static final String VALUE = "value";

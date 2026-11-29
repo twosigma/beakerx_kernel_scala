@@ -38,9 +38,9 @@ trait XYGraphicsProperties extends GraphicsProperties {
   def toolTip = getNullableList(()=> getToolTips)
   def toolTip_=(t: Seq[String]): Unit = setToolTip(t.asJava)
 
-  def x: Seq[Number] = getX.asScala
+  def x: Seq[Number] = getX.asScala.toSeq
   def x_=[T : BeakerXAxis](xs: Seq[T]): Unit = setX(xs.map(BeakerXAxis[T].toObject).asJava)
 
-  def y: Seq[Number] = getY.asScala
+  def y: Seq[Number] = getY.asScala.toSeq
   def y_=[T : NumberView](ys: Seq[T]) = setY(ys.toNumbers.asJava)
 }

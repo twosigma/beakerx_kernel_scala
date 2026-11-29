@@ -47,7 +47,7 @@ public class ScalaPrimitiveTypeListOfListSerializer implements ObjectSerializer 
     if (!(obj instanceof scala.collection.immutable.Seq<?>))
       return false;
 
-    Collection<?> col = scala.collection.JavaConversions.asJavaCollection((Iterable<?>) obj);
+    Collection<?> col = scala.jdk.javaapi.CollectionConverters.asJavaCollection((Iterable<?>) obj);
     if (col.isEmpty())
       return false;
 
@@ -55,7 +55,7 @@ public class ScalaPrimitiveTypeListOfListSerializer implements ObjectSerializer 
       if (!(o instanceof scala.collection.immutable.Seq))
         return false;
 
-      Collection<?> col2 = scala.collection.JavaConversions.asJavaCollection((Iterable<?>) o);
+      Collection<?> col2 = scala.jdk.javaapi.CollectionConverters.asJavaCollection((Iterable<?>) o);
       for (Object o2 : col2) {
         if (!parent.isPrimitiveType(o2.getClass().getName()))
           return false;
@@ -68,11 +68,11 @@ public class ScalaPrimitiveTypeListOfListSerializer implements ObjectSerializer 
   public boolean writeObject(Object obj, JsonGenerator jgen, boolean expand) throws JsonProcessingException, IOException {
     logger.debug("collection of collections");
 
-    Collection<?> m = scala.collection.JavaConversions.asJavaCollection((Iterable<?>) obj);
+    Collection<?> m = scala.jdk.javaapi.CollectionConverters.asJavaCollection((Iterable<?>) obj);
     int max = 0;
 
     for (Object entry : m) {
-      Collection<?> e = scala.collection.JavaConversions.asJavaCollection((Iterable<?>) entry);
+      Collection<?> e = scala.jdk.javaapi.CollectionConverters.asJavaCollection((Iterable<?>) entry);
       if (max < e.size())
         max = e.size();
     }
@@ -81,7 +81,7 @@ public class ScalaPrimitiveTypeListOfListSerializer implements ObjectSerializer 
       columns.add("c" + i);
     List<List<?>> values = new ArrayList<List<?>>();
     for (Object entry : m) {
-      Collection<?> e = scala.collection.JavaConversions.asJavaCollection((Iterable<?>) entry);
+      Collection<?> e = scala.jdk.javaapi.CollectionConverters.asJavaCollection((Iterable<?>) entry);
       List<Object> l2 = new ArrayList<Object>(e);
       if (l2.size() < max) {
         for (int i = l2.size(); i < max; i++)

@@ -34,6 +34,10 @@ import org.jetbrains.annotations.NotNull;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
 import java.util.Properties;
 import java.util.UUID;
 
@@ -170,11 +174,45 @@ abstract class SparkEngineBase implements SparkEngine {
   }
 
   protected void configureSparkConf(SparkConf sparkConf) {
+    loadSparkDefaults(sparkConf);
     if (!sparkConf.contains(SPARK_APP_NAME)) {
       sparkConf.setAppName("beaker_" + UUID.randomUUID().toString());
     }
     if (sparkConf.contains(SPARK_MASTER) && !isLocalSpark(sparkConf)) {
       sparkConf.set(SPARK_REPL_CLASS_OUTPUT_DIR, KernelManager.get().getOutDir());
+    }
+  }
+
+  private void loadSparkDefaults(SparkConf sparkConf) {
+    String confDir = System.getenv("SPARK_CONF_DIR");
+    if (confDir == null || confDir.isEmpty()) {
+      String sparkHome = System.getenv("SPARK_HOME");
+      if (sparkHome != null && !sparkHome.isEmpty()) {
+        confDir = Paths.get(sparkHome, "conf").toString();
+      }
+    }
+    if (confDir == null || confDir.isEmpty()) {
+      return;
+    }
+
+    Path defaults = Paths.get(confDir, "spark-defaults.conf");
+    if (!Files.isRegularFile(defaults)) {
+      return;
+    }
+    try {
+      List<String> lines = Files.readAllLines(defaults);
+      for (String line : lines) {
+        String trimmed = line.trim();
+        if (trimmed.isEmpty() || trimmed.startsWith("#")) {
+          continue;
+        }
+        String[] parts = trimmed.split("\\s+", 2);
+        if (parts.length == 2 && !sparkConf.contains(parts[0])) {
+          sparkConf.set(parts[0], parts[1]);
+        }
+      }
+    } catch (Exception ignored) {
+      // Spark defaults are optional; explicit notebook configuration remains usable.
     }
   }
 

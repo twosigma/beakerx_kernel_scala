@@ -17,8 +17,8 @@ package com.twosigma.beakerx.scala.evaluator
 
 import com.twosigma.beakerx.{ SimpleEvaluationObjectMock}
 import com.twosigma.beakerx.scala.TestScalaEvaluator
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 // Test case taken from Scala
 class ScalaEvaluatorImportTest {

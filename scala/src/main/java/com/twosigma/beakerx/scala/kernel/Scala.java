@@ -45,7 +45,6 @@ import com.twosigma.beakerx.scala.evaluator.BeakerxObjectFactoryImpl;
 import com.twosigma.beakerx.scala.evaluator.ScalaEvaluator;
 import com.twosigma.beakerx.scala.handler.ScalaKernelInfoHandler;
 import com.twosigma.beakerx.scala.magic.command.CustomMagicCommandsImpl;
-import scala.collection.JavaConverters;
 import scala.collection.Seq;
 
 import java.util.ArrayList;
@@ -110,13 +109,13 @@ public class Scala extends Kernel {
   private static Object asJava(Object scalaObject) {
     if (scalaObject instanceof scala.collection.Seq) {
       List objects = new ArrayList(Arrays.asList(
-              JavaConverters.asJavaCollectionConverter((Seq<?>) scalaObject).asJavaCollection()));
+              scala.jdk.javaapi.CollectionConverters.asJavaCollection((Seq<?>) scalaObject)));
 
       return objects.stream().map(Scala::asJava).collect(Collectors.toList());
     } else if (scalaObject instanceof scala.collection.immutable.Map) {
       @SuppressWarnings("unchecked")
       scala.collection.immutable.Map<Object, Object> map = (scala.collection.immutable.Map<Object, Object>) scalaObject;
-      Map<Object, Object> objects = new HashMap<>(JavaConverters.mapAsJavaMapConverter(map).asJava());
+       Map<Object, Object> objects = new HashMap<>(scala.jdk.javaapi.CollectionConverters.asJava(map));
 
       return objects.entrySet().stream()
               .collect(Collectors.toMap(incomingMap -> asJava(incomingMap.getKey()), incomingMap -> asJava(incomingMap.getValue())));

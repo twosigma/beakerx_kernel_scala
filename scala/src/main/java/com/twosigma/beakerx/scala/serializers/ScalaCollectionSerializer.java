@@ -44,7 +44,7 @@ public class ScalaCollectionSerializer implements ObjectSerializer {
   public boolean writeObject(Object obj, JsonGenerator jgen, boolean expand) throws JsonProcessingException, IOException {
     logger.debug("collection");
     // convert this 'on the fly' to an array of objects
-    Collection<?> c = scala.collection.JavaConversions.asJavaCollection((Iterable<?>) obj);
+    Collection<?> c = scala.jdk.javaapi.CollectionConverters.asJavaCollection((Iterable<?>) obj);
     jgen.writeStartArray();
     for (Object o : c) {
       if (!parent.writeObject(o, jgen, false))

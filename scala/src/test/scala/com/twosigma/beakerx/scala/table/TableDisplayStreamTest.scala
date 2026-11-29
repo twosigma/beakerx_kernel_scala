@@ -18,8 +18,8 @@ package com.twosigma.beakerx.scala.table
 import com.twosigma.beakerx.scala.TestScalaEvaluator
 import com.twosigma.beakerx.scala.evaluator.EvaluationObjectFactoryMock
 import com.twosigma.beakerx.table.TableDisplayLoadingMode
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 import scala.util.Random
 
