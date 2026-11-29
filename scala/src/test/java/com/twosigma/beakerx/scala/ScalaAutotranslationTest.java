@@ -41,7 +41,7 @@ import com.twosigma.beakerx.scala.evaluator.MagicCommandConfigurationMock;
 import com.twosigma.beakerx.scala.evaluator.ScalaEvaluator;
 import com.twosigma.beakerx.scala.kernel.Scala;
 import com.twosigma.beakerx.scala.kernel.ScalaBeakerXJsonSerializer;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.LinkedList;
 import java.util.List;

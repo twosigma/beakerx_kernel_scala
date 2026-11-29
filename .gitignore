@@ -7,11 +7,20 @@
 /build/
 */build/
 */out/
+*/target/
+
+# Test and generated reports
+**/reports/
+**/test-results/
+*.log
 
 # Python
 *.py[cod]
 __pycache__/
 *.egg-info/
+.venv/
+venv/
 
 scala-dist/beakerx_scala/kernel/*
 scala-dist/dist
+scala-dist/build/

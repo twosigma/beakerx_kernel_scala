@@ -42,7 +42,7 @@ trait HistogramProperties extends AbstractChartProperties {
   def cumulative_=(cum: Boolean): Unit = setCumulative(cum)
 
   def data: Seq[Number] = getNullableList(()=>getData)
-  def listData: Seq[Seq[Number]] = getNullableList(()=>getListData).map(_.asScala)
+  def listData: Seq[Seq[Number]] = getNullableList(()=>getListData).map(_.asScala.toSeq)
   def data_=[T : NumberView](data: Seq[T]):Unit = setData(data.toNumbers.asJava)
   def data_=[T : NumberView, Inner[_] : HasSeq[T]#Conversion](data: Seq[Inner[T]]): Unit = {
     val javaData = data.map(_.toSeq.toNumbers.asJava).asJava

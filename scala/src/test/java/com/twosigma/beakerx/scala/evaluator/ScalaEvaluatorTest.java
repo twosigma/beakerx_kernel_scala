@@ -27,11 +27,11 @@ import com.twosigma.beakerx.kernel.PathToJar;
 import com.twosigma.beakerx.scala.TestScalaEvaluator;
 import com.twosigma.beakerx.scala.kernel.ScalaKernelMock;
 import com.twosigma.beakerx.widget.DisplayableWidget;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -47,23 +47,23 @@ public class ScalaEvaluatorTest {
 
   private static ScalaEvaluator scalaEvaluator;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpClass() throws Exception {
     scalaEvaluator = TestScalaEvaluator.evaluator();
   }
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     ScalaKernelMock kernel = new ScalaKernelMock("id", scalaEvaluator);
     KernelManager.register(kernel);
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     KernelManager.register(null);
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDownClass() throws Exception {
     scalaEvaluator.exit();
   }
@@ -163,4 +163,3 @@ public class ScalaEvaluatorTest {
     assertThat(evaluate.error()).isEqualTo(ScalaEvaluatorGlue.INPUT_IS_INCOMPLETE());
   }
 }
-

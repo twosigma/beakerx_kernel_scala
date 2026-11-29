@@ -56,11 +56,7 @@ class EnableSparkSupportMagicInitConfiguration implements EnableSparkSupportMagi
   private List<Command> createCommands(MagicCommandExecutionParam param) {
     List<Command> commands = new ArrayList<>();
     commands.add(initCommandFactory.addSparkexJar());
-    commands.add(initCommandFactory.loadSparkSupportMagicClass());
     commands.add(initCommandFactory.runOptions(param));
-    commands.add(initCommandFactory.loadSparkFrom_SPARK_HOME_IfIsNotOnClasspath());
-    commands.add(initCommandFactory.loadLatestVersionOfSparkIfIsNotOnClasspath(param));
-    commands.add(initCommandFactory.loadSparkSupportMagic(param));
     return commands;
   }
 }

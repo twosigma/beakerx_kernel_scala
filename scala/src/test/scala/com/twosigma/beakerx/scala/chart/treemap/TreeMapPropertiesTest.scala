@@ -23,7 +23,7 @@ import com.twosigma.beakerx.kernel.KernelManager
 import com.twosigma.beakerx.scala.ScalaKernelTestFactory
 import net.sf.jtreemap.swing.{DefaultValue, TreeMapNode}
 import org.junit.{Before, Test}
-import org.scalatest.Matchers._
+import org.scalatest.matchers.should.Matchers._
 
 class TreeMapPropertiesTest {
   var kernel: KernelTest = _

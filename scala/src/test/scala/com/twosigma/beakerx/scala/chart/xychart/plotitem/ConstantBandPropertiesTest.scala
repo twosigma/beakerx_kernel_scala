@@ -18,8 +18,8 @@ package com.twosigma.beakerx.scala.chart.xychart.plotitem
 import java.time.Instant
 
 import com.twosigma.beakerx.chart.Color
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class ConstantBandPropertiesTest {
   @Test
@@ -41,7 +41,7 @@ class ConstantBandPropertiesTest {
     cb.x = 1 to 3
     cb.x shouldBe Seq(1, 2, 3)
     val instant = Instant.now()
-    cb.x = Array(instant)
+    cb.x = Seq(instant)
     cb.x shouldBe Seq(instant.toEpochMilli)
 
     assertTypeError("cb.x = Seq(true, false, false)")

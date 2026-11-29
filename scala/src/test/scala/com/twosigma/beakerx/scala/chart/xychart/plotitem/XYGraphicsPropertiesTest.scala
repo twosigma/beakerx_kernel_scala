@@ -20,8 +20,8 @@ import java.util
 
 import com.twosigma.beakerx.chart.xychart.plotitem.XYGraphics
 import com.twosigma.beakerx.chart.{Color, Filter}
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class XYGraphicsPropertiesTest {
   class XYGTest extends XYGraphics with XYGraphicsProperties {
@@ -71,7 +71,7 @@ class XYGraphicsPropertiesTest {
     xyg.x = Array(1, 2, 3)
     xyg.x shouldBe Seq(1, 2, 3)
     val instant = Instant.now()
-    xyg.x = Array(instant)
+    xyg.x = Seq(instant)
     xyg.x shouldBe Seq(instant.toEpochMilli)
 
     assertTypeError("xyg.x = Array(xyg)")

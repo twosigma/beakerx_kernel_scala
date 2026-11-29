@@ -71,29 +71,29 @@ object TableDisplay {
   }
 
   def toJavaMap(v: Array[Map[String, Any]]): Array[util.Map[String, Object]] = {
-    val javaStandardized: Array[util.Map[String, Object]] = v.map(v => v.mapValues(_.asInstanceOf[Object]).asJava)
+    val javaStandardized: Array[util.Map[String, Object]] = v.map(v => v.mapValues(_.asInstanceOf[Object]).toMap.asJava)
     javaStandardized
   }
 
   def toJavaMap(v: Array[ListMap[String, Any]]): Array[util.Map[String, Object]] = {
-    val javaStandardized: Array[util.Map[String, Object]] = v.map(v => v.mapValues(_.asInstanceOf[Object]).asJava)
+    val javaStandardized: Array[util.Map[String, Object]] = v.map(v => v.mapValues(_.asInstanceOf[Object]).toMap.asJava)
     javaStandardized
   }
 
   def toJavaCollection(v: Seq[Map[String, Any]]): util.Collection[util.Map[String, Object]] = {
-    val javaMaps: Seq[util.Map[String, Object]] = v.map(m => m.mapValues(_.asInstanceOf[Object]).asJava)
+    val javaMaps: Seq[util.Map[String, Object]] = v.map(m => m.mapValues(_.asInstanceOf[Object]).toMap.asJava)
     val javaCollection: util.Collection[util.Map[String, Object]] = javaMaps.asJava
     javaCollection
   }
 
   def fromSeqListMapToJavaCollection(v: Seq[ListMap[String, Any]]): util.Collection[util.Map[String, Object]] = {
-    val javaMaps: Seq[util.Map[String, Object]] = v.map(m => m.mapValues(_.asInstanceOf[Object]).asJava)
+    val javaMaps: Seq[util.Map[String, Object]] = v.map(m => m.mapValues(_.asInstanceOf[Object]).toMap.asJava)
     val javaCollection: util.Collection[util.Map[String, Object]] = javaMaps.asJava
     javaCollection
   }
 
   private def create(v: Seq[Map[String, Any]], serializer: BeakerObjectConverter): com.twosigma.beakerx.table.TableDisplay = {
-    val javaMaps: Seq[java.util.Map[String, Object]] = v.map(m => m.mapValues(_.asInstanceOf[Object]).asJava)
+    val javaMaps: Seq[java.util.Map[String, Object]] = v.map(m => m.mapValues(_.asInstanceOf[Object]).toMap.asJava)
     val javaCollection: java.util.Collection[java.util.Map[String, Object]] = javaMaps.asJava
 
     new com.twosigma.beakerx.table.TableDisplay(javaCollection, serializer)

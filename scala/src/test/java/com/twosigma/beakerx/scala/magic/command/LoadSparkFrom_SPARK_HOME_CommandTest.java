@@ -24,9 +24,9 @@ import com.twosigma.beakerx.kernel.magic.command.outcome.MagicCommandOutput;
 import com.twosigma.beakerx.kernel.msg.MessageCreator;
 import com.twosigma.beakerx.scala.ScalaKernelTestFactory;
 import com.twosigma.beakerx.util.BeakerXSystem;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -42,12 +42,12 @@ public class LoadSparkFrom_SPARK_HOME_CommandTest {
   private ClasspathAddJarMagicMock classpathAddJarMagicMock;
   private BeakerXSystemMock beakerXSystem;
 
-  @After
+  @AfterEach
   public void tearDown() {
     kernel.exit();
   }
 
-  @Before
+  @BeforeEach
   public void setUp() {
     this.kernel = ScalaKernelTestFactory.getKernel();
     classpath = new BeakerXClasspathMock();

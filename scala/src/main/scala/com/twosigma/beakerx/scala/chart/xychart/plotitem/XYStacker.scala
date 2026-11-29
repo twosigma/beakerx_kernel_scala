@@ -22,6 +22,6 @@ import scala.collection.JavaConverters._
 
 object XYStacker {
   def stack(graphics: Seq[BasedXYGraphics]): Seq[BasedXYGraphics] = {
-    com.twosigma.beakerx.chart.xychart.plotitem.XYStacker.stack(graphics.asJava).asScala
+    com.twosigma.beakerx.chart.xychart.plotitem.XYStacker.stack(graphics.asJava).asScala.toSeq
   }
 }

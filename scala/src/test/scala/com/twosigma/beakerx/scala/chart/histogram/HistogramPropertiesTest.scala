@@ -19,8 +19,8 @@ import com.twosigma.beakerx.KernelTest
 import com.twosigma.beakerx.chart.Color
 import com.twosigma.beakerx.kernel.KernelManager
 import com.twosigma.beakerx.scala.ScalaKernelTestFactory
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class HistogramPropertiesTest {
   @Test

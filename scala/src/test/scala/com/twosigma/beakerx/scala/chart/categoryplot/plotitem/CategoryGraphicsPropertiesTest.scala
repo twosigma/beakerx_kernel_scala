@@ -17,8 +17,8 @@ package com.twosigma.beakerx.scala.chart.categoryplot.plotitem
 
 import com.twosigma.beakerx.chart.Color
 import com.twosigma.beakerx.chart.categoryplot.plotitem.CategoryGraphics
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class CategoryGraphicsPropertiesTest {
   @Test

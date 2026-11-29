@@ -31,7 +31,7 @@ public class ScalaKernelInfoHandler  extends KernelInfoHandler {
   @Override
   protected HashMap<String, Serializable> doLanguageInfo(HashMap<String, Serializable> languageInfo) {
     languageInfo.put("name", "Scala");
-    languageInfo.put("version", scala.util.Properties.scalaPropOrElse("version.number", "(unknown)"));
+    languageInfo.put("version", scala.util.Properties.versionNumberString());
     languageInfo.put("mimetype", "");
     languageInfo.put("file_extension", ".scala");
     languageInfo.put("codemirror_mode", "text/x-scala");
@@ -42,7 +42,7 @@ public class ScalaKernelInfoHandler  extends KernelInfoHandler {
   @Override
   protected HashMap<String, Serializable> doContent(HashMap<String, Serializable> content) {
     content.put("implementation", "scala");
-    content.put("banner", String.format(BeakerImplementationInfo.IMPLEMENTATION_VERSION, "Scala", scala.util.Properties.scalaPropOrElse("version.number", "(unknown)")));
+    content.put("banner", String.format(BeakerImplementationInfo.IMPLEMENTATION_VERSION, "Scala", scala.util.Properties.versionNumberString()));
     return content;
   }
 

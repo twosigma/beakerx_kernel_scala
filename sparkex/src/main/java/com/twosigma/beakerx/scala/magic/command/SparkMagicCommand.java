@@ -30,6 +30,8 @@ import com.twosigma.beakerx.widget.SparkUiDefaultsImpl;
 
 import static java.util.Arrays.copyOfRange;
 
+import java.util.concurrent.Callable;
+
 public class SparkMagicCommand implements MagicCommandFunctionality {
 
   public static final String SPARK = "%%sparkRunner";
@@ -38,6 +40,7 @@ public class SparkMagicCommand implements MagicCommandFunctionality {
   private KernelFunctionality kernel;
   private SparkFactory sparkFactory;
   private SparkMagicCommandOptions sparkMagicCommandOptions;
+  private final SparkSessionManager sessionManager = new SparkSessionManager();
 
 
   public SparkMagicCommand(KernelFunctionality kernel) {
@@ -68,12 +71,18 @@ public class SparkMagicCommand implements MagicCommandFunctionality {
 
   @Override
   public MagicCommandOutcomeItem execute(MagicCommandExecutionParam param) {
+    if (sessionManager.state() == SparkSessionManager.State.READY) {
+      return new MagicCommandOutput(MagicCommandOutput.Status.OK,
+          SparkFactoryImpl.SPARK_SESSION_AVAILABLE_BY_SPARK, MessageCreator.get());
+    }
     String[] options = getOptions(param);
     SparkMagicCommandOptions.OptionsResult optionsResult = sparkMagicCommandOptions.parseOptions(options);
     if (optionsResult.hasError()) {
       return new MagicCommandOutput(MagicCommandOutput.Status.ERROR, optionsResult.errorMsg(), MessageCreator.get());
     }
-    return sparkFactory.createSpark(param, optionsResult.options());
+    Callable<MagicCommandOutcomeItem> startup = () ->
+        sparkFactory.createSpark(param, optionsResult.options());
+    return sessionManager.start(startup);
   }
 
   private String[] getOptions(MagicCommandExecutionParam param) {

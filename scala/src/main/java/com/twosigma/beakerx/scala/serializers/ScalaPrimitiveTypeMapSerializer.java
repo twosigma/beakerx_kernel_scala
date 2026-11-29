@@ -46,7 +46,7 @@ public class ScalaPrimitiveTypeMapSerializer implements ObjectSerializer {
     if (!(obj instanceof scala.collection.immutable.Map))
       return false;
 
-    Map<?, ?> m = scala.collection.JavaConversions.mapAsJavaMap((scala.collection.Map<?, ?>) obj);
+    Map<?, ?> m = scala.jdk.javaapi.CollectionConverters.asJava((scala.collection.Map<?, ?>) obj);
     Set<?> keys = m.keySet();
     for (Object key : keys) {
       if (key != null && !parent.isPrimitiveType(key.getClass().getName()))
@@ -68,7 +68,7 @@ public class ScalaPrimitiveTypeMapSerializer implements ObjectSerializer {
 
     List<List<?>> values = new ArrayList<List<?>>();
 
-    Map<?, ?> m = scala.collection.JavaConversions.mapAsJavaMap((scala.collection.Map<?, ?>) obj);
+    Map<?, ?> m = scala.jdk.javaapi.CollectionConverters.asJava((scala.collection.Map<?, ?>) obj);
     Set<?> keys = m.keySet();
     for (Object key : keys) {
       Object val = m.get(key);

@@ -27,7 +27,7 @@ class Chart extends com.twosigma.beakerx.chart.Chart with ChartProperties
 trait ChartProperties extends ChartDetailsProperties {
   this: com.twosigma.beakerx.chart.Chart =>
 
-  def customStyles: Seq[String] = getCustomStyles.asScala
+  def customStyles: Seq[String] = getCustomStyles.asScala.toSeq
   def customStyles_=(styles: Seq[String]): Unit = setCustomStyles(styles.asJava)
 
   def elementStyles: Map[String, String] = getElementStyles.asScala.toMap

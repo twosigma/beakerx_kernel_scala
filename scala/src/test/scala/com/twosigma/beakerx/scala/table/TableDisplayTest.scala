@@ -23,7 +23,7 @@ import com.twosigma.beakerx.scala.evaluator.EvaluationObjectFactoryMock
 import com.twosigma.beakerx.scala.fileloader.CSV
 import com.twosigma.beakerx.table.highlight.{HighlightStyle, ThreeColorHeatmapHighlighter}
 import org.junit.{Before, Test}
-import org.scalatest.Matchers._
+import org.scalatest.matchers.should.Matchers._
 
 class TableDisplayTest {
 

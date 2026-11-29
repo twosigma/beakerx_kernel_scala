@@ -21,9 +21,9 @@ import com.twosigma.beakerx.kernel.msg.JupyterMessages;
 import com.twosigma.beakerx.message.Header;
 import com.twosigma.beakerx.message.Message;
 import com.twosigma.beakerx.scala.ScalaKernelTestFactory;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -34,12 +34,12 @@ public class RunOptionsCommandTest {
   private KernelTest kernel;
   private EnableSparkSupportOptionsTest.EnableSparkSupportActionMock sparkSupportActionOptions;
 
-  @After
+  @AfterEach
   public void tearDown() {
     kernel.exit();
   }
 
-  @Before
+  @BeforeEach
   public void setUp() {
     this.kernel = ScalaKernelTestFactory.getKernel();
     sparkSupportActionOptions = new EnableSparkSupportOptionsTest.EnableSparkSupportActionMock();

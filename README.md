@@ -28,11 +28,56 @@ Please check the main repositoy for further informations:
 [beakerx](https://github.com/twosigma/beakerx)
 
 
-### Build and Install (linux and mac)
+### Build and Install (Java 17+)
 
 ```
-./gradlew clean install
+./gradlew build
 ```
+
+The kernel uses Scala 2.13.18 with Apache Spark 4.2.1 support and targets Java 25 by default. Use
+`-PjavaVersion=17` for the Java 17 compatibility build.
+
+### Spark Configuration
+
+Spark 4.2.1 and the BeakerX Spark integration are bundled with the kernel. Do
+not use `SPARK_HOME` to select a different Spark distribution or jar set.
+
+Set these variables before starting Jupyter when connecting to a configured
+cluster:
+
+```bash
+export SPARK_CONF_DIR=/path/to/spark-conf
+export HADOOP_CONF_DIR=/path/to/hadoop-conf
+export SPARK_HOME=/path/to/spark   # optional fallback for $SPARK_HOME/conf
+```
+
+For Windows PowerShell:
+
+```powershell
+$env:SPARK_CONF_DIR = "C:\path\to\spark-conf"
+$env:HADOOP_CONF_DIR = "C:\path\to\hadoop-conf"
+$env:SPARK_HOME = "C:\path\to\spark"
+```
+
+`SPARK_CONF_DIR` should contain files such as `spark-defaults.conf` and
+`spark-env.sh` where applicable. `HADOOP_CONF_DIR` should contain Hadoop
+configuration files such as `core-site.xml`, `hdfs-site.xml`, and
+`yarn-site.xml`. If `SPARK_CONF_DIR` is unset and `SPARK_HOME` is set, the
+kernel uses `$SPARK_HOME/conf` as the Spark configuration directory. These
+variables affect configuration discovery only; Spark jars always come from the
+bundled Spark 4.2.1 runtime.
+
+### Browser Acceptance Test
+
+After installing the kernel into the active Python environment, run the
+Serenity browser test from the Airlock desktop environment:
+
+```
+DISPLAY=:99 ./gradlew :scala:serenityTest
+```
+
+The test starts JupyterLab, opens a Scala notebook in Chromium, executes
+`6 * 7`, and asserts that the visible result is `42`.
 
 ### Kernel Install in Conda (linux and mac)
 

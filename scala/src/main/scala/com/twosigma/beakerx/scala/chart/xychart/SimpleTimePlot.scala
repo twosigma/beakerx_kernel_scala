@@ -39,7 +39,7 @@ trait SimpleTimePlotProperties extends TimePlotProperties {
   // we would need to use something like Shapeless to express that.
   def data: Seq[Map[String, Object]] = getNullableList(()=>getData).map(_.asScala.toMap)
   def data_=(data: Seq[Map[String, Any]]): Unit = {
-    val maps = data.map(_.mapValues(_.asInstanceOf[Object]).asJava)
+    val maps = data.map(_.mapValues(_.asInstanceOf[Object]).toMap.asJava)
     val list = maps.asJava
     setData(list)
   }

@@ -39,8 +39,9 @@ public class SparkEngineNoUIImpl extends SparkEngineBase implements SparkEngineN
 
   @Override
   public TryResult configure(KernelFunctionality kernel, Message parentMessage) {
-    final SparkConf sparkConf = newSparkConf();
-    this.sparkSessionBuilder = this.sparkSessionBuilderFactory.newInstance(sparkConf);
+    // Spark 4 keeps Builder configuration internally; preserve the user's
+    // builder instead of reconstructing it from the removed Spark 2.x options field.
+    this.sparkSessionBuilder = this.userSparkSessionBuilder;
     TryResult sparkSessionTry = createSparkSession();
     if (sparkSessionTry.isError()) {
       return sparkSessionTry;

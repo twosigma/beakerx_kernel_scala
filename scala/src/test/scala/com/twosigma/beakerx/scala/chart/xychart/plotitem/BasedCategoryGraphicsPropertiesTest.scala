@@ -16,8 +16,8 @@
 package com.twosigma.beakerx.scala.chart.xychart.plotitem
 
 import com.twosigma.beakerx.chart.categoryplot.plotitem.BasedCategoryGraphics
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 import scala.collection.JavaConverters._
 

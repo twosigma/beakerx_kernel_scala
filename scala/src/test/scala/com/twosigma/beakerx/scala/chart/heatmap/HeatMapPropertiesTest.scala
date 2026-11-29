@@ -19,8 +19,8 @@ import com.twosigma.beakerx.KernelTest
 import com.twosigma.beakerx.chart.GradientColor
 import com.twosigma.beakerx.kernel.KernelManager
 import com.twosigma.beakerx.scala.ScalaKernelTestFactory
-import org.junit.Test
-import org.scalatest.Matchers._
+import org.junit.jupiter.api.Test
+import org.scalatest.matchers.should.Matchers._
 
 class HeatMapPropertiesTest {
   @Test
@@ -42,13 +42,13 @@ class HeatMapPropertiesTest {
     val hm = new HeatMap
 
     hm.data shouldBe empty
-    hm.data = Array((1 to 10).toArray, (11 to 20).toArray, (21 to 30).toArray)
+    hm.data = Seq((1 to 10).toSeq, (11 to 20).toSeq, (21 to 30).toSeq)
     hm.data should have length 3
     hm.data(0) shouldBe (1 to 10)
     hm.data(1) shouldBe (11 to 20)
     hm.data(2) shouldBe (21 to 30)
 
-    assertCompiles("hm.data = Array(Seq(1, 2, 3), Seq(4, 5, 6))")
+    assertCompiles("hm.data = Seq(Seq(1, 2, 3), Seq(4, 5, 6))")
 
     assertTypeError("hm.data = Array(1, 2, 3)")
     assertTypeError("hm.data = Array(Seq(hm))")
